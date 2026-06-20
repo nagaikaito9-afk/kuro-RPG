@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>クロ奪還 Web Edition</title>
+    <style>
+        body { background-color: #0a0a0a; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #login-screen, #register-screen { text-align: center; }
+        input { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; cursor: pointer; background: #daa520; border: none; font-weight: bold; }
+        #game-container { display: none; position: relative; }
+        canvas { border: 2px solid #505050; }
+        #chat-container { position: absolute; bottom: 10px; right: 10px; width: 300px; height: 200px; background: rgba(0,0,0,0.8); border: 1px solid #00dcff; display: flex; flex-direction: column; }
+        #chat-messages { flex-grow: 1; overflow-y: auto; padding: 5px; font-size: 14px; }
+        #chat-input { background: transparent; color: white; border: none; border-top: 1px solid #00dcff; padding: 5px; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>クロ奪還 ログイン</h2>
+        <input type="text" id="login-email" placeholder="メールアドレス（ユーザー名代わり）"><br>
+        <input type="password" id="login-password" placeholder="パスワード"><br>
+        <button id="login-btn">ログイン</button>
+        <p><button id="show-register-btn" style="background: transparent; color: #00dcff;">新しいアカウントを作成</button></p>
+    </div>
+
+    <div id="register-screen" style="display: none;">
+        <h2>新規アカウント作成</h2>
+        <input type="text" id="reg-username" placeholder="ゲーム内ユーザー名"><br>
+        <input type="text" id="reg-email" placeholder="メールアドレス"><br>
+        <input type="password" id="reg-password" placeholder="パスワード"><br>
+        <button id="register-btn">登録して開始</button>
+    </div>
+
+    <div id="game-container">
+        <canvas id="gameCanvas" width="850" height="560"></canvas>
+        
+        <div id="chat-container">
+            <div id="chat-messages"></div>
+            <input type="text" id="chat-input" placeholder="Tキーで入力開始、Enterで送信...">
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
